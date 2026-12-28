@@ -1,0 +1,12 @@
+# Konfigurasi spesifik strategi Kalshi Information Diffusion Bot
+extends: default
+
+strategies:
+  kalshi_diffusion:
+    enabled: true
+    series: ["KXGOLD15M", "KXGOLDD", "KXGOLDW"]
+    spot_source: mt5
+    bankroll: 500.0
+    min_edge: 0.05
+    daily_loss_limit_pct: 0.05
+    max_open_positions: 6

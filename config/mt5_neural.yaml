@@ -1,0 +1,12 @@
+# Konfigurasi spesifik strategi MT5 Neural Bot
+extends: default
+
+strategies:
+  mt5_neural:
+    enabled: true
+    symbol: XAUUSD
+    base_lots: 0.01
+    max_open_positions: 2
+    buy_threshold: 0.58
+    sell_threshold: 0.42
+    max_daily_loss_usd: 10.0

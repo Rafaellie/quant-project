@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  quant-backtest:
+    build: .
+    volumes:
+      - ./data:/app/data:ro
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+    environment:
+      - TRADING_MODE=paper
+      - PYTHONUNBUFFERED=1
+    command: ["python", "scripts/backtest.py", "--data", "data/XAU_1m_data.csv", "--symbol", "XAUUSD", "--freq", "5min", "--initial-cash", "100000"]

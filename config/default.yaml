@@ -1,0 +1,125 @@
+# ============================================================================
+# Konfigurasi Default - Quantitative Trading Framework
+# File ini di-commit ke repo. Rahasia (API keys, token) di .env, tidak di sini.
+# ============================================================================
+
+# Informasi aplikasi
+app:
+  name: quant-project
+  version: "1.0.0"
+  timezone: Asia/Jakarta
+
+# Sumber data
+data:
+  raw_path: data/XAU_1m_data.csv
+  timeframe: M5
+  resample_freq: "5min"
+  seq_len: 60
+  horizon: 5
+
+# Konfigurasi eksekusi (paper / live)
+execution:
+  mode: paper          # paper | live
+  env: demo            # prod | demo (hanya Kalshi)
+  symbol: XAUUSD
+  poll_sec: 3.0
+
+# Manajemen risiko (terpusat untuk semua strategi)
+risk:
+  bankroll: 500.0              # Modal awal USD
+  kelly_frac: 0.25             # Fraksi Kelly
+  max_trade_pct: 0.02          # Maks risiko per trade (% bankroll)
+  max_exposure_pct: 0.20       # Maks eksposur total (% bankroll)
+  max_open_positions: 2        # Maks posisi concurrent
+  max_contracts_per_market: 200
+  daily_loss_limit_pct: 0.05   # Stop harian jika loss 5% bankroll
+  daily_profit_lock_pct: 0.0   # Lock profit harian (0 = nonaktif)
+  max_entries_per_day: 40
+  max_equity_drawdown_pct: 0.05  # Emergency stop jika DD > 5% dari peak
+  portfolio_max_drawdown: 0.50     # Portfolio drawdown limit
+
+# Strategi: Kalshi Information Diffusion dan MT5 Neural
+strategies:
+  kalshi_diffusion:
+    enabled: true
+    series: ["KXGOLD15M", "KXGOLDD"]
+    spot_source: mt5            # mt5 | yahoo | sim
+    basis: 0.0
+    poll_sec: 3.0
+    min_edge: 0.05
+    min_move: 0.01
+    model_weight: 0.7
+    hold_margin: 0.01
+    max_spread: 0.06
+    min_price: 0.05
+    max_price: 0.95
+    min_seconds_to_close: 60
+    max_minutes_to_close: 1440
+    z_min: 0.75
+    shock_lookback_min: 3
+    kappa_min: 0.05
+    kappa_t_min: 2.0
+    n_eff_min: 200.0
+    horizon_sec: 60
+    fee_coef: 0.07
+    cooldown_sec: 30
+    max_new_per_cycle: 2
+    state_file: goldbot_state.json
+    journal_file: goldbot_journal.csv
+    stop_file: STOP
+
+  mt5_neural:
+    enabled: true
+    symbol: XAUUSD
+    base_lots: 0.01
+    magic_number: 777999
+    target_profit_usd: 15.0
+    max_daily_loss_usd: 10.0
+    tp_atr_mult: 2.5
+    sl_atr_mult: 1.0
+    tp_usd_min: 1.5
+    tp_usd_max: 6.0
+    sl_usd_min: 0.6
+    sl_usd_max: 2.5
+    use_trailing_stop: true
+    trail_dollar_activation: 2.0
+    trail_atr_activation: 1.2
+    trail_tiers:
+      - [2.0, 1.20]
+      - [3.5, 0.90]
+      - [5.0, 0.60]
+      - [7.0, 0.40]
+    partial_close_enabled: true
+    partial_close_usd: 2.5
+    partial_close_pct: 0.50
+    breakeven_enabled: true
+    be_trigger_atr: 0.7
+    be_lock_usd: 0.40
+    max_spread_points: 22
+    require_profit_to_pyramid: true
+    buy_threshold: 0.58
+    sell_threshold: 0.42
+    adx_min: 20.0
+    rsi_overbought: 75
+    rsi_oversold: 25
+    active_hours: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1]
+    target_volatility: 0.002
+    vol_lookback: 20
+    lot_deadband: 0.01
+    alpha_ema: 0.3
+    cooldown_seconds: 30
+    cooldown_after_loss: 90
+
+# Notifikasi
+notifications:
+  telegram_enabled: false
+  telegram_token: null        # diisi dari env TELEGRAM_TOKEN
+  telegram_chat_id: null      # diisi dari env TELEGRAM_CHAT_ID
+
+# Logging
+logging:
+  level: INFO
+  file: logs/app.log
+  rotation: "10 MB"
+  retention: "30 days"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} - {message}"

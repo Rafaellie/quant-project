@@ -1,0 +1,43 @@
+[project]
+name = "quant-project"
+version = "1.0.0"
+description = "Professional quantitative trading framework (Kalshi diffusion + MT5 neural strategies)"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "loguru>=0.7",
+    "scipy>=1.11",
+    "statsmodels>=0.14",
+    "cryptography>=41.0",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0"]
+mt5 = ["MetaTrader5>=5.0"]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "black>=23.0",
+    "ruff>=0.1",
+    "mypy>=1.5",
+]
+backtest = [
+    "vectorbt>=0.25",
+    "pyfolio>=0.9",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "B", "I", "N"]
